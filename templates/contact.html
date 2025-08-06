@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block childpage %}
+<style>
+    .form-control
+    {
+    height:50px;
+    border-radius:3px;
+    }
+</style>
+<div class="row heading text-center my-4">
+    <div class="col-sm-4 mx-auto">
+    <p class="fs-3 p-0 m-0">Contact <b class="txt-color2 "> US
+    <i class="fa-solid fa-phone"></i></b></p>
+        <i class="">tyiehucnm www cowhiugrwt ytconqocnmtnmqot
+            q7ytqomxowatycntyvb gctygureyv geeuwcu </i>
+        <hr/>
+        </div>
+</div>
+<!-- start contact us -->
+<div class="row">
+    <div class="col-sm-11 mx-auto" style="background-image:url({% static 'images/contact-form-bg.jpg' %});" >
+        <div class="row">
+            <div class="col-sm 6 shadow-lg me-2" >
+                <p class="text-center pt-4">  we are so lucky <br/> you choose<b class="txt-color2"> dinedevine </b></p>
+                 <div class="card mb-3" style="max-width: 540px;">
+  <div class="row g-0">
+    <div class="col-md-4 mt-1">
+      <img src="{% static 'images/f2.jfif' %}" class="img-fluid rounded-start" alt="...">
+    </div>
+    <div class="col-md-8">
+      <div class="card-body">
+        <h5 class="card-title">Card title</h5>
+        <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+
+      </div>
+    </div>
+  </div>
+                     <hr/>
+                     <div class="row g-0 shadow-lg ">
+                         <div class="col-md-8 mt-1">
+      <div class="card-body">
+        <h5 class="card-title">Card title</h5>
+        <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+
+      </div>
+    </div>
+
+                   <div class="col-md-4 mt-1">
+      <img src="{% static 'images/f2.jfif' %}" class="img-fluid rounded-start" alt="...">
+    </div>
+
+  </div>
+</div>
+            </div>
+            <div class="col-sm 6">
+                <form autocomplete="off" method="post">
+                    {% csrf_token %}
+                    name<br/>
+                    <input name="name" class="form-control
+                    shadow-lg mb-1 bg-body-tertiary rounded-1" type="text" required placeholder="name.."/>
+
+                     email<br/>
+                    <input name="email" class="form-control
+                    shadow-lg mb-1 bg-body-tertiary rounded-1" type="email" required placeholder="email.."/>
+
+                     mobile<br/>
+                    <input name="mobile" class="form-control
+                    shadow-lg mb-1 bg-body-tertiary rounded-1" type="number" required placeholder="mobile no..."/>
+
+                     subject<br/>
+                    <input name="subject" class="form-control
+                    shadow-lg mb-1 bg-body-tertiary  rounded-1" type="text" required placeholder="subject.."/>
+
+                     message<br/>
+                    <textarea name="msg" class="form-control
+                    shadow-lg mb-31 bg-body-tertiary rounded-1" style="min-height:90px;" placeholder="message..."> </textarea><br/>
+                    <input type="submit" value="save me" class="form-control
+                    shadow-lg mb-1  bg-mycolor2 text-light rounded-1 w-25" />
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end contact us -->
+
+<div class="row heading text-center my-4">
+    <div class="col-sm-4 mx-auto">
+    <p class="fs-3 p-0 m-0">find us on <b class="txt-color1 ">Google map
+    <i class="fa-solid fa-location-dot"></i></b></p>
+        <i class="">tyiehucnm www cowhiugrwt ytconqocnmtnmqot
+            q7ytqomxowatycntyvb gctygureyv geeuwcu </i>
+        <hr/>
+        </div>
+</div>
+
+<div class="row gmap">
+    <div class="col-sm-10 mx-auto ">
+         <iframe src="https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d14233.135096464663!2d80.94931268333089!3d26.894487663512823!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1stechpile!5e0!3m2!1sen!2sin!4v1726643651908!5m2!1sen!2sin" width="100%;" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+</div>
+{% endblock %}

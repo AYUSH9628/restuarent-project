@@ -1,0 +1,144 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block childpage %}
+{% if not request.session.user %}
+
+<script>
+    alert("you have to login first...")
+    location.href='/login/'
+</script>
+{% endif %}
+<style>
+    .form-control{
+    height:50px;
+    background:#e9eaec !important;
+    border-radius:0px !important;
+    }
+    .input-group-text{
+    height:50px;
+    background:rgba(0,0,0,.7);
+    color:white;
+    text-align:center !important;
+    border-radius:0px !important;
+    }
+</style>
+
+<!--start heading-->
+<div class="row mb-4 mt-4 text-center">
+
+            <div class="col-sm-5 mx-auto  ">
+                <p class="fs-3 m-0">my<b class="txt-color2"> profile</b></p>
+                <i >that is set off from the normal text
+                    for some reason, such as idiomatic text, technical terms
+                </i>
+                <hr/>
+            </div>
+        </div>
+<!--end heading-->
+{% for i in userinfo %}
+<div class="row mt-5 profile">
+    <div class="col-sm-6 shadow-lg mb-3 p-5 mx-auto position-relative mt-5">
+        <img src="../{{i.picture}}" style="height:200px; width:200px;" class="rounded-pill border border-light border-1 p-2 position-absolute top-0 start-50 translate-middle "/><br/>
+
+        <div class="pt-5" >
+        <b><i class="fa-solid fa-user"></i> name :</b>{{i.name}}<br/>
+        <b>mobile :</b>{{i.mobile}}<br/>
+        <b>email :</b>{{i.email}}<br/>
+        <b>address :</b>{{i.address}}<br/>
+        <b>city :</b>{{i.city}}<br/>
+        <b>pincode :</b>{{i.pincode}}<br/>
+            </div>
+        <p id="btnu" class="btn btn-outline-light  rounded-0">update profile<i class=" fa-solid fa-pencil"></i></p>
+    </div>
+</div>
+<!-- profile update from-->
+<div class="container" id="uform" style="display:none;">
+    <div class="row heading text-center my-4">
+        <div class="col-sm-4 mx-auto"></div>
+
+    </div>
+
+ <div class="row">
+        <div class="col-sm-2"></div>
+        <div class="col-sm-8 shadow-lg p-5">
+            <form autocomplete="off" method="post" enctype="multipart/form-data">
+              {% csrf_token %}
+            <div class="row mt-4">
+                <div class="col-sm-6">
+                    <div class="input-group flex-nowrap">
+                       <span class="input-group-text" ><i class="fa-solid fa-user"></i></span>
+                       <input name="name" type="text" value="{{i.name}}" class="form-control" placeholder="Enter Your Name" aria-label="Username" aria-describedby="addon-wrapping">
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="input-group flex-nowrap">
+                       <span class="input-group-text" ><i class="fa-solid fa-m"></i></span>
+                       <input type="password" value="{{i.password}}" name="passwd" class="form-control" placeholder="Enter Your password" aria-label="Username" aria-describedby="addon-wrapping">
+                    </div>
+
+                </div>
+            </div>
+            <div class="row mt-4">
+                <div class="col-sm-6">
+                    <div class="input-group flex-nowrap">
+                       <span class="input-group-text" ><i class="fa-solid fa-lock"></i></span>
+                       <input type="password" value="{{i.password}}" name="cpasswd" class="form-control" placeholder="enter Your old Password.." aria-label="Username" aria-describedby="addon-wrapping">
+                    </div>
+
+                </div>
+                <div class="col-sm-6">
+                    <div class="input-group flex-nowrap">
+                       <span class="input-group-text"><i class="fa-solid fa-phone-volume"></i></span>
+                       <input type="number" name="mobile" value="{{i.mobile}}" class="form-control" placeholder="Enter Your Number" aria-label="Username" aria-describedby="addon-wrapping">
+                    </div>
+                </div>
+
+            </div>
+            <div class="row mt-4">
+                <div class="col-sm-6">
+                    <div class="input-group flex-nowrap">
+                       <span class="input-group-text" ><i class="fa-solid fa-city"></i></span>
+                       <input type="text" name="city" value="{{i.city}}" class="form-control" placeholder="Enter Your City" aria-label="Username" aria-describedby="addon-wrapping">
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="input-group flex-nowrap">
+                       <span class="input-group-text" ><i class="fa-solid fa-address-book"></i></span>
+                       <input type="text" name="address" value="{{i.address}}" class="form-control" placeholder="Enter Your address" aria-label="Username" aria-describedby="addon-wrapping">
+                    </div>
+
+                </div>
+            </div>
+            <div class="row mt-4">
+                <div class="col-sm-6">
+                    <div class="input-group flex-nowrap">
+                       <span class="input-group-text" ><i class="fa-solid fa-location-pin"></i></span>
+                       <input type="number" name="pincode" value="{{i.pincode}}" class="form-control" placeholder="Enter Your pincode" aria-label="Username" aria-describedby="addon-wrapping">
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="input-group flex-nowrap">
+                       <span class="input-group-text" ><i class="fa-solid fa-file-pdf"></i></span>
+                       <input type="file" class="form-control" name="fu" aria-label="Username" aria-describedby="addon-wrapping">
+                    </div>
+                </div>
+            </div>
+
+            <input type="submit" value="Register Now" class="btn bg-mycolor2 text-light w-25 rounded-0 my-3"/>
+                <div class="d-grid gap-2"></div>
+                </form>
+        </div>
+        <div class="col-sm-2"></div>
+    </div>
+</div>
+{% endfor %}
+<!-- end profile update from-->
+<script src="{% static 'js/jquery-3.7.1.js' %}"></script>
+<script>
+    $(document).ready(function(){
+      $("#btnu").click(function(){
+     $("#uform").show(1000)
+      })
+    })
+</script>
+{% endblock %}

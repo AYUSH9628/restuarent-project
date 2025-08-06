@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block childpage %}
+<style>
+    .form-control
+    {
+    height:50px;
+    margin-bottom:3%;
+    background:rgba(0,0,0,.05)
+    }
+</style>
+<div class="row">
+    <h1 class="lead text-center" style="font-size:75px;">Book  <b class="txt-color2">Table </b></h1>
+</div>
+<div class="row">
+    <div class="col-sm-1"></div>
+    <div class="col-sm-5 ">
+        <div class="col-sm-5"></div>
+        <div class="col-sm-1"></div>
+
+        <form method="post">
+            {% csrf_token %}
+            Name
+            <input type="text" name="name" required placeholder="name.." class="form-control"/>
+            Email
+            <input type="email" name="email" required placeholder="email.." class="form-control"/>
+            mobile
+            <input type="number" name="mobile" required placeholder="mobile.." class="form-control"/>
+            number of people<input type="number"  required name="people" class="form-control" placeholder="no of people"/>
+            Date of booking<input type="date" required name="bdate" class="form-control" />
+            time of booking<input type="time" required name="btime" class="form-control"/>
+            type of food
+            <select class="form-control" required name="foodtype">
+                <option>--select food type--</option>
+                <option>veg</option>
+                <option>non-veg</option>
+            </select>
+            type of event
+            <select class="form-control" required name="eventtype">
+                <option>--select event type--</option>
+                <option>birthday</option>
+                <option>farewell</option>
+                <option>aniversery</option>
+                <option>birthday</option>
+
+            </select>
+            <input type="submit" value="book now" class="btn bg-mycolor1"/>
+        </form>
+    </div>
+</div>
+{% endblock %}

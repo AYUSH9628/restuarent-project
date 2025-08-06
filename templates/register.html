@@ -1,0 +1,112 @@
+{% extends 'base.html'%}
+{% load static %}
+{% block childpage %}
+<style>
+    .form-control
+    {
+    height:50px;
+    background:#e9eaec !important;
+    border-radius:0px !important;
+    }
+    .input-group-text
+    {
+    height:50px;
+    width:50px;
+    text-align:center !importanr;
+    background:rgba(0,0,0,.7);
+    border-radius:0px !important;
+    color:white;
+    }
+</style>
+<!--Heading-->
+<div class="row mb-2 mt-4">
+    <div class="col-sm-1"></div>
+    <div class="col-sm-5 mx-auto text-center">
+        <p class="fs-3 m-0">Register<b class="txt-color1">Now</b></p>
+        <i>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, </i><hr/>
+    </div>
+</div>
+<!-- End Heading-->
+
+<div class="container">
+    <div class="row heading text-center my-4">
+    <div class="col-sm-4 mx-auto">
+
+    </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-2"></div>
+        <div class="col-sm-8 shadow-lg p-5">
+         <form autocomplete="off" method="post" enctype="multipart/form-data">
+             {% csrf_token %}
+
+            <div class="row mt-4 ">
+                <div class="col-sm-6">
+                    <div class="input-group flex-nowrap">
+  <span class="input-group-text"><i class="fa-solid fa-user"></i></span>
+  <input type="text" name="name" class="form-control" required placeholder="Enter Your Name..." aria-label="Username" aria-describedby="addon-wrapping">
+</div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="input-group flex-nowrap">
+  <span class="input-group-text"><i class="fa-solid fa-envelope"></i></span>
+  <input type="email" class="form-control" name="email" required placeholder="Enter Your Email..." aria-label="Username" aria-describedby="addon-wrapping">
+</div>
+                </div>
+
+            </div>
+
+            <div class="row mt-4">
+                <div class="col-sm-6">
+                    <div class="input-group flex-nowrap">
+  <span class="input-group-text"><i class="fa-solid fa-lock"></i></span>
+  <input type="password" class="form-control" name="passwd" required placeholder="Enter Your Password..." aria-label="Username" aria-describedby="addon-wrapping">
+</div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="input-group flex-nowrap">
+  <span class="input-group-text"><i class="fa-solid fa-phone"></i></span>
+  <input type="number" class="form-control" name="mobile" placeholder="Enter Your Number..." aria-label="Username" aria-describedby="addon-wrapping">
+</div>
+                </div>
+
+            </div>
+             <div class="row mt-4">
+                <div class="col-sm-6">
+                    <div class="input-group flex-nowrap">
+  <span class="input-group-text"><i class="fa-solid fa-address-book"></i></span>
+  <input type="text" class="form-control" name="address" placeholder="Enter Your Address..." aria-label="Username" aria-describedby="addon-wrapping">
+</div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="input-group flex-nowrap">
+  <span class="input-group-text"><i class="fa-solid fa-city"></i></span>
+  <input type="text" class="form-control" name="city" placeholder="Enter Your City..." aria-label="Username" aria-describedby="addon-wrapping">
+</div>
+                </div>
+
+            </div>
+             <div class="row mt-4">
+                <div class="col-sm-6">
+                    <div class="input-group flex-nowrap">
+  <span class="input-group-text"><i class="fa-regular fa-address-book"></i></span>
+  <input type="number" class="form-control" name="pincode" placeholder="Enter Your Pincode..." aria-label="Username" aria-describedby="addon-wrapping">
+</div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="input-group flex-nowrap">
+  <span class="input-group-text" id="addon-wrapping"><i class="fa-solid fa-file"></i></span>
+  <input type="file" class="form-control" name="fu" required placeholder="Enter Your File..." aria-label="Username" aria-describedby="addon-wrapping">
+</div>
+                </div>
+
+            </div>
+
+            <input type="submit" value="Register Now" class="btn bg-mycolor2 text-light rounded-0 my-3"/>
+         </form>
+        </div>
+        <div class="col-sm-2"></div>
+    </div>
+    </div>
+
+{% endblock %}

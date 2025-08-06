@@ -1,0 +1,263 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block childpage %}
+
+<div class="row slider">
+        <!-- start slider -->
+        <div class="col-sm-12 p-0">
+
+
+            <div id="carouselExampleCaptions" class="carousel slide carousel-fade" data-bs-ride="carousel">
+  <div class="carousel-indicators">
+    <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+    <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="1" aria-label="Slide 2"></button>
+    <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="2" aria-label="Slide 3"></button>
+      <button type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide-to="3" aria-label="Slide 4"></button>
+  </div>
+  <div class="carousel-inner">
+      {% for i in sliderdata %}
+    <div class="carousel-item active">
+      <img src="../{{i.slider_picture}}" style="max-height:400px;" class="d-block w-100" alt="...">
+      <div class="carousel-caption d-none d-md-block">
+        <h5>{{i.title}}</h5>
+        <p>{{i.description}}</p>
+      </div>
+    </div>
+      {% endfor %}
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div>
+
+
+        </div>
+        <!-- end slider -->
+    </div>
+    <div class="row category py-2">
+       <!-- start Heading-->
+        <div class="row mb-4 mt-4">
+            <diV class="col-sm-1"></div>
+            <div class="col-sm-5  ">
+                <p class="fs-3 m-0">featured<b class="txt-color2"> categories</b></p>
+                <i >that is set off from the normal text
+                    for some reason, such as idiomatic text, technical terms
+                </i>
+                <hr/>
+            </div>
+        </div>
+       <!-- end Heading-->
+        <div class="col-sm-1"></div>
+        <div class="col-sm-10">
+            <div class="row">
+                {% for x in cdata %}
+                <div class="col-sm-2 text-center">
+                    <p class="shadow-lg p-3 mb-5 bg-body-tertiary rounded">
+                        <img src="../{{x.category_picture}}" style="max-height:65px;" class="img-fluid"/><br/>
+                         <a href="/foodcart?pid={{x.id}}" style="text-decoration:none;" class="text-dark">{{x.food_category}}</a>
+
+                    </p>
+                </div>
+              {% endfor %}
+            </div>
+        </div>
+        <div class="col-sm-1"></div>
+    </div>
+
+       <div class="row mb-4 mt-4">
+            <diV class="col-sm-1"></div>
+            <div class="col-sm-5  ">
+                <p class="fs-3 m-0">today's meals|best<b class="txt-color2">deals</b></p>
+                <i >that is set off from the normal text
+                    for some reason, such as idiomatic text, technical terms
+                </i>
+                <hr/>
+            </div>
+        </div>
+
+
+
+
+
+    <div class="row maxdiscount">
+        <div class="col-sm-1"></div>
+        <div class="col-sm-10">
+
+            <div class="row">
+                {% for i in productdata %}
+                <div class="col-sm-3">
+                    <!--start product-->
+                    <div class="card border-0 shadow p-3 mb-5 bg-body-tertiary rounded "  >
+
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-mycolor2">
+                           <i class="fa-solid fa-indian-rupee-sign"></i>{{i.discount_price}}<span class="visually-hidden">unread messages</span></span>
+
+
+                         <img src="../{{i.food_image}}" class="card-img-top" alt="..." style="width: 13em; height: 10em;" >
+                        <div class="card-body">
+                           <h5 class="card-title">{{i.food_name}}</h5>
+                           <p class="card-text">
+                               <i class="fa-solid fa-indian-rupee-sign"></i>{{i.price}}
+                               <b>{{i.quantity}}</b>
+
+                               <!-- cart count -->
+                            <form action="/cart/">
+                            <input type="hidden" name="pid" value="{{i.id}}"/>
+                            <input type="hidden" name="pimage" value="{{i.food_image}}"/>
+                            <input type="hidden" name="pprice"  value="{{i.price}}"/>
+                            <input type="hidden" name="pname"  value="{{i.food_name}}"/>
+
+                               <div class="input-group">
+                                <b class="input-group-text fs-4" onclick="cminus{{i.id}}()">-</b>
+                                <input type="text" value="0" name="pquantity" readonly id="carttxt{{i.id}}" class="form-control text-center fs-3 "/>
+                                 <b class="input-group-text" onclick="cplus{{i.id}}()">+</b>
+                               </div><br/>
+                               <!-- end cart count -->
+
+                           <input type="submit" value="add" class="btn bg-mycolor1 text-light"/>
+                             </form>
+                        </div>
+                    </div>
+                    <!--end product-->
+                </div>
+
+                <script>
+    var x{{i.id}}=0
+    function cplus{{i.id}}()
+    {
+       x{{i.id}}++;
+       document.getElementById("carttxt{{i.id}}").value=x{{i.id}}
+    }
+     function cminus{{i.id}}()
+    { if(x{{i.id}}>0)
+     {
+       x{{i.id}}--;
+       document.getElementById("carttxt{{i.id}}").value=x{{i.id}}
+     }
+    }
+</script>
+
+
+                {% endfor %}
+
+
+
+            </div>
+
+        </div>
+        <div class="col-sm-1"></div>
+    </div>
+    <div class="row offers">
+        <div class="col-sm-10 mx-auto">
+            <div class="row">
+                <div class="col-sm-4">
+                    <img src="{% static 'images/f3.jfif' %}" class="img-fluid"/>
+                </div>
+                <div class="col-sm-4">
+                     <img src="{% static 'images/f12.jfif' %}" class="img-fluid"/>
+                </div>
+                <div class="col-sm-4">
+                     <img src="{% static 'images/f13.jfif' %}" class="img-fluid"/>
+                </div>
+            </div>
+        </div>
+          <!-- our services section start-->
+                <div class="container">
+                    <div class="row heading text-center my-4">
+    <div class="col-sm-4 mx-auto">
+    <p class="fs-3 p-0 m-0">our <b class="txt-color1 "> services
+    <i class="fa-solid fa-phone"></i></b></p>
+
+        <hr/>
+        </div>
+</div>
+
+                    <div class="row my-5">
+                        <div class="col-sm-3 text-center">
+                            <i class="fa-solid fa-truck-fast fs-3 ic"></i>
+                            <h2>free shipping</h2>
+                            <b>on the ordered above 999/-</b>
+                        </div>
+                        <div class="col-sm-3 text-center">
+                            <i class="fa-solid fa-truck-fast fs-3 ic"></i>
+                            <h2>free shipping</h2>
+                            <b>on the ordered above 999/-</b>
+                        </div>
+                        <div class="col-sm-3 text-center">
+                            <i class="fa-solid fa-truck-fast fs-3 ic"></i>
+                            <h2>free shipping</h2>
+                            <b>on the ordered above 999/-</b>
+                        </div>
+                        <div class="col-sm-3 text-center">
+                            <i class="fa-solid fa-truck-fast fs-3 ic"></i>
+                            <h2>free shipping</h2>
+                            <b>on the ordered above 999/-</b>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- our services section end-->
+      <!-- our chef section start-->
+
+        <div class="row chef my-4">
+            <div class="text-center fs-3 mb-4">Our  <b class="txt-color2">Chef</b></div>
+            <div class="col-sm-3  text-center ">
+
+                <div class="card mx-auto cardzoom" style="width: 18rem;">
+                  <img src="{% static 'images/team-3.jpg' %}" class="card-img-top"  height="300" width="100" alt="...">
+                  <div class="card-body">
+                  <h5 class="card-title">Pawan</h5>
+                  <h6 class="card-subtitle">Master chef</h6>
+                      <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+
+  </div>
+</div>
+            </div>
+            <div class="col-sm-3 text-center">
+                 <div class="card mx-auto cardzoom" style="width: 18rem;">
+               <img src="{% static 'images/team-3.jpg' %}" class="card-img-top"  height="300" width="100" alt="...">
+               <div class="card-body">
+               <h5 class="card-title">Pawan</h5>
+               <h6 class="card-subtitle">Master chef</h6>
+               <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+
+  </div>
+</div>
+            </div>
+            <div class="col-sm-3 text-center">
+
+                 <div class="card mx-auto cardzoom" style="width: 18rem;">
+                 <img src="{% static 'images/team-3.jpg' %}" class="card-img-top"  height="300" width="100" alt="...">
+                 <div class="card-body">
+                 <h5 class="card-title">Pawan</h5>
+                  <h6 class="card-subtitle">Master chef</h6>
+                 <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+
+  </div>
+</div>
+
+            </div>
+            <div class="col-sm-3 text-center">
+                 <div class="card mx-auto cardzoom" style="width: 18rem;">
+                 <img src="{% static 'images/team-3.jpg' %}" class="card-img-top"  height="300" width="100" alt="...">
+                  <div class="card-body">
+                  <h5 class="card-title">Pawan</h5>
+                 <h6 class="card-subtitle">Master chef</h6>
+                 <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+
+  </div>
+</div>
+
+            </div>
+        </div>
+         <!-- our chef section end-->
+    </div>
+
+
+{% endblock %}

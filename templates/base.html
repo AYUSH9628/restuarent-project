@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link href="{% static 'css/all.css' %}" rel="stylesheet"/>
+    <link href="{% static 'css/bootstrap.css' %}" rel="stylesheet"/>
+    <style>
+        body{
+        background:#262626;
+        color:white;
+        }
+        :root
+        {
+        --color1:#23d959;
+        --color2:#FF6F00;
+        }
+        .bg-mycolor1{
+        background:var(--color1) !important;
+        }
+        .bg-mycolor2{
+        background:var(--color2) !important;
+        }
+        .txt-color1{
+        color:var(--color1) !important;
+        }
+        .txt-color2{
+        color:var(--color2) !important;
+        }
+        .bg-mycolor1{
+        background:#43a047;
+        }
+        .bg-mycolor2{
+        background:#E65100;
+        }
+        .txt-color2{
+        color:#E65100;
+        }
+        .txt-color1{
+        color:#43a047;
+        }
+        .t1 a{
+        text-decoration:none;
+        color:white;
+        }
+        .t1{
+        font-size:16px;
+        }
+        .ico{
+        border: #212529;
+        height:25px;
+        width:30x:
+        text-align:center;
+        line-height:25px;
+        }
+        .ico:hover{
+        border:#43a047;
+        color:#E65100;
+        transition:all 1s;
+        transform:rotate(360deg);
+        }
+        #menu{
+        background:transparent !important;
+        }
+        #menu ul li a{
+        color:white;
+        }
+        .ufooter{
+        min-height:300px;
+        background:#edfced;
+        }
+        .ufoot-in{
+        border:1px solid white;
+        background:transparent;
+        border-radius:3px;
+        color:white;
+
+        }
+        .bfooter{
+        background:#edfced;
+        margin-top:1px;
+        text-align:center;
+        }
+        .ufooter a{
+        text-decoration:none;
+        color:white;
+        }
+        .ufooter table th{
+       text-align:left;
+        }
+        .ufooter table td{
+       text-align:right;
+       width:170px;
+        }
+        .bfooter{
+        background:#16171c;
+        }
+        .bfooter a{
+         text-decoration:none;
+        color:white;
+        }
+         .ufooter input:focus{
+        outline:none;
+        }
+        .cardzoom{
+        transform:scale(1.0);
+        transition:all ease 2s;
+        }
+      .cardzoom:hover{
+      transform:scale(1.1);
+      transition:all ease 2s;
+      }
+        .ic{
+        padding:15px;
+        border:1px solid black;
+        border-radius:50%;
+
+
+        }
+
+    </style>
+</head>
+<body>
+<script src="{% static 'js/bootstrap.bundle.js' %}"></script>
+<div class="container-fluid">
+    <div class="row t1 border-bottom border-success text-center  ">
+        <div class="col-sm-4 ">
+            <a href="">FAQs</a> |
+              <a href="">About Us</a> |
+              <a href="">contact & Support</a>
+        </div>
+        <div class="col-sm-4">
+            <i class="fa-solid fa-phone ico"></i>
+            +91,976432949 +91,9127419492
+
+        </div>
+        <div class="col-sm-4 ">
+            <i class="fa-brands fa-square-facebook ico"></i>
+            <i class="fa-brands fa-square-instagram ico"></i>
+            <i class="fa-brands fa-square-x-twitter ico"></i>
+            <i class="fa-brands fa-youtube ico"></i>
+            <i class="fa-brands fa-linkedin ico"></i>
+        </div>
+    </div>
+    <div class="row t2 text-center py-4">
+        <div class="col-sm-4 fs-2">
+            Dine<b class="txt-color2">Devine</b><i class="fa-solid fa-plate-wheat txt-color2"></i>
+        </div>
+        <div class="col-sm-4 p-2">
+            {% if request.session.user %}
+            <a href="/history/" class="btn btn-sm  bg-mycolor2 text-light">
+                <i class="fa-solid fa-truck-fast"></i> order history</a>
+            <a href="/profile/" class="btn btn-sm  bg-mycolor2 text-light">
+                <i class="fa-solid fa-user"></i> My profile</a>
+            {% else %}
+            <h2 class="text-center">welcome to dineDevine</h2>
+            {% endif %}
+
+        </div>
+        <div class="col-sm-4">
+            <a href="/showcart/" class="bg-mycolor2 btn">cart<i class="fa-solid fa-cart-shopping"></i>
+             <i class="badge bg-dark">
+
+                 {% if request.session.user %}
+                 {{ request.session.cartitems }}
+                 {% else %}
+                 0
+                 {% endif %}
+
+                 </i>
+            </a>
+            <i class="fa-regular fa-user"></i>
+            {% if request.session.user %}
+             <img src="../{{request.session.userpic}}" height="45px" class="p-1 border " style="border-radius:50px;"/>
+             <b> {{request.session.username}}</b>
+            {% else %}
+
+           <b> guest</b>
+            {% endif %}
+
+
+        </div>
+    </div>
+    <div class="row t3 bg-mycolor2 sticky-top shadow-lg" style="min-height:40px;">
+        <div class="col-sm-3"></div>
+        <div class="col-sm-8">
+            <!-- start menu -->
+
+            <nav class="navbar navbar-expand-lg bg-body-tertiary" id="menu">
+  <div class="container-fluid">
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="/"><i class="fa-solid fa-house-chimney"></i> Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/food/"><i class="fa-solid fa-utensils"></i> Food</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/about/"><i class="fa-solid fa-address-card"></i> About Us</a>
+        </li>
+       <li class="nav-item">
+           <a class="nav-link" href="/register/"><i class="fa-solid fa-pencil"></i> Register</a>
+       </li>
+          <li class="nav-item">
+           <a class="nav-link" href="/contact/"><i class="fa-solid fa-phone"></i> Contact Us</a>
+       </li>
+          <li class="nav-item">
+           <a class="nav-link" href="/faqs/"><i class="fa-regular fa-comment"></i> FAQs</a>
+       </li>
+          <li class="nav-item">
+           <a class="nav-link" href="/booktable/"> book table</a>
+       </li>
+          {% if request.session.user %}
+            <li class="nav-item">
+           <a class="nav-link" href="/logout/">
+               <i class="fa-solid fa-power-off"></i>logout</a>
+          {% else %}
+          <li class="nav-item">
+           <a class="nav-link" href="/login/">
+               <i class="fa-solid fa-key"></i> login</a>
+          {% endif %}
+
+       </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+            <!-- end menu -->
+        </div>
+        <div class="col-sm-2"></div>
+    </div>
+  <div class="row">
+    <div class="col-sm-12 childpage " style="min-height:500px;">
+      {% block childpage %}
+
+      {% endblock %}
+
+    </div>
+  </div>
+
+    <div class="row ufooter  mt-3" style="background:#16171c;">
+        <div class="col-sm-1"></div>
+        <div class=" col-sm-11 " style="color:#E0E0E0;">
+            <div class="row">
+            <div class="col-sm-4 pt-4">
+                <p class="m-3 fs-4 ">Dine<b class="txt-color2">Devine</b><i class=" txt-color2 fa-solid fa-plate-wheat txt-color2"></i></p>
+               <p class="m-2"> Sine up to our newsletter to get<br/> the latest food item.</p>
+                <br/>
+                <div>
+                <input  class=" ufoot-in" type="email" placeholder=" Your Email "/>
+                <input  type="button" value="SUBSCRIBE" class=" bg-mycolor2 " style="color:white; border-radius:3px; border:none;"/>
+                    </div>
+            </div>
+            <div class="col-sm-2  pt-4">
+                <p class=" m-3">USEFULL LINKS</p><hr/>
+
+                <i class="fa-solid fa-arrow-right"></i>&nbsp<a href="/home/">Home</a><br/>
+                <i class="fa-solid fa-arrow-right"></i>&nbsp<a href="/about/">About Us</a><br/>
+                <i class="fa-solid fa-arrow-right"></i>&nbsp<a href="#">Blog Grid</a><br/>
+                <i class="fa-solid fa-arrow-right"></i>&nbsp<a href="/contact/">Contact Us</a><br/>
+                  <i class="fa-solid fa-arrow-right"></i>&nbsp<a href="#">Privacy policy </a><br/>
+            </div>
+            <div class="col-sm-3  pt-4">
+                <p class=" m-3">ADDRESS</p><hr/>
+                44 canal center plaza #200,<br/>
+                alexandria, VA - 2234 USA<br/>
+                Hot-line:1900-123476<br/>
+                Email:abc@gmail.com<br/>
+                Email:info@gmail.com<br/>
+            </div>
+            <div class="col-sm-3 pt-4 ">
+                <p class=" m-3">OPENING HOURS</p> <hr/>
+               <table>
+                   <tr>
+                       <th> Monday : </th>
+                       <td>09:00AM-22:00PM</td>
+                   </tr>
+                   <tr>
+                       <th>Tuesday : </th>
+                       <td>09:00AM-22:00PM</td>
+                   </tr>
+                   <tr>
+                       <th>Wednesday: </th>
+                       <td>09:00AM-22:00PM</td>
+                   </tr>
+                   <tr>
+                       <th>Thursday : </th>
+                       <td>09:00AM-22:00PM</td>
+                   </tr>
+                   <tr>
+                       <th> Friday : </th>
+                       <td>09:00AM-22:00PM</td>
+                   </tr>
+                   <tr>
+                       <th>Saturday : </th>
+                       <td>09:00AM-00:00AM</td>
+                   </tr>
+                   <tr>
+                       <th> Sunday : </th>
+                       <td>09:00AM-00:00AM</td>
+                   </tr>
+
+               </table>
+
+            </div>
+        </div>
+            </div>
+    </div>
+    <div class="row bfooter" >
+        <div class="col-sm-4 " style="color:white;">
+           <a href="#"><i class="fa-brands fa-square-facebook ico"></i></a>
+           <a href="#"><i class="fa-brands fa-square-instagram ico"></i></a>
+           <a href="#"><i class="fa-brands fa-square-twitter ico"></i></a>
+           <a href="#"><i class="fa-brands fa-square-youtube ico"></i></a>
+            <a href="#"><i class="fa-brands fa-linkedin ico"></i></a>
+
+        </div>
+        <div class="col-sm-4" style="color:white;" >
+            <a href="/portfolio/">
+            Developed By: Ayush Chaubey</a>
+        </div>
+        <div class="col-sm-4">
+           <a href="https://www.techpile.in/"> &copy Techpile Technology Pvt. Ltd.</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
